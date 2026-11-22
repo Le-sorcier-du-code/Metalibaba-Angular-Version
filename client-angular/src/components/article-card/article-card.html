@@ -1,1 +1,17 @@
-<p>article-card works!</p>
+<div class="flex flex-col">
+  @if (article()?._id) {
+    <div>
+      <img [src]="article()?.picture" [alt]="article()?.name || 'Article'" />
+
+      <h3>{{ article()?.name }}</h3>
+      <h3>{{ article()?.typeArticle }}</h3>
+      <h3>{{ article()?.groupe }}</h3>
+      <h3>{{ article()?.price }}</h3>
+
+      <div>
+        <span>{{ article()?.likers?.length ?? 0 }}</span>
+        <span>{{ article()?.dislikers?.length ?? 0 }}</span>
+      </div>
+    </div>
+  }
+</div>
